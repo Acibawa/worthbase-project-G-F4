@@ -20,6 +20,7 @@
     "android": {
       "package": "com.worthbase.app",
       "versionCode": 10,
+      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
       "adaptiveIcon": {
         "backgroundColor": "#6C5CE7",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -33,6 +34,8 @@
     },
     "plugins": [
       "expo-sqlite",
+      "./plugins/with-local-reminders.js",
+      "expo-notifications",
       "expo-secure-store",
       "expo-router",
       "expo-local-authentication",

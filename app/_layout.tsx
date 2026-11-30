@@ -1,3 +1,4 @@
+import { useLocalReminders } from '@/hooks/useLocalReminders';
 /**
  * WorthBase (家底) - Root Layout
  * Initializes database, loads stores, sets up Tab Navigator.
@@ -31,6 +32,7 @@ const TAB_CONFIG = [
  * 不放设置页——设置页管的是 App 本身：安全、外观、数据）。
  */
 const HIDDEN_TABS: { name: string; title: string }[] = [
+  { name: 'reminders', title: '本地提醒' },
   { name: 'settings', title: '设置' },
   { name: 'cash-flow', title: '固定收支' },
   { name: 'usable-assets', title: '可用资金' },
@@ -51,6 +53,7 @@ function RootLayoutInner() {
 
   // ─── App Lock State ───
   const [isLocked, setIsLocked] = useState(true); // Start locked; will be set false if no lock
+  useLocalReminders(state === 'ready', !settingsLoading && !isLocked);
   const wasBackgrounded = useRef(false);
 
   // Determine initial lock state once settings are loaded

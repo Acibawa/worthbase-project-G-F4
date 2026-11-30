@@ -5,6 +5,21 @@
 
 /** All CREATE TABLE statements, executed on first run */
 export const CREATE_TABLES_SQL = `
+-- F4 本地提醒。仅新增表，数据库客户端每次初始化都会应用。
+CREATE TABLE IF NOT EXISTS reminder_rules (
+  id TEXT PRIMARY KEY NOT NULL,
+  title TEXT NOT NULL,
+  type TEXT NOT NULL,
+  enabled INTEGER NOT NULL CHECK (enabled IN (0, 1)),
+  dueAt INTEGER NOT NULL,
+  leadTimeDays INTEGER NOT NULL CHECK (leadTimeDays BETWEEN 0 AND 365),
+  quietFrom TEXT,
+  quietTo TEXT,
+  nextTriggerAt INTEGER,
+  lastChoice TEXT CHECK (lastChoice IN ('acknowledged', 'deferred')),
+  lastChoiceAt INTEGER
+);
+
 -- 账户表
 CREATE TABLE IF NOT EXISTS accounts (
   id TEXT PRIMARY KEY NOT NULL,

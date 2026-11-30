@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 /**
  * WorthBase (家底) - Settings Tab (设置)
  * Sections: Security, Appearance, Net Worth Goal, Data, About.
@@ -58,6 +59,7 @@ const DARK_MODE_OPTIONS = [
 export default function SettingsScreen() {
   const theme = useAppTheme();
   const toast = useToast();
+  const router = useRouter();
   const settings = useSettingsStore();
 
   const [pinInput, setPinInput] = useState('');
@@ -219,6 +221,15 @@ export default function SettingsScreen() {
             disabled={!biometricAvailable}
           />
         )}
+      </AppCard>
+
+      <AppCard style={styles.section}>
+        <AppListItem
+          title="本地提醒"
+          description="管理提醒规则、通知权限和待处理事项"
+          rightElement="chevron"
+          onPress={() => router.navigate('/reminders')}
+        />
       </AppCard>
 
       {/* ── Appearance Section ── */}
